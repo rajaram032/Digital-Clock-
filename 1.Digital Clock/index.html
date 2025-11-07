@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Clock</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="clock-container">
+    <div id="time"></div>
+    <div id="date"></div>
+  </div>
+
+  <script>
+    function updateClock() {
+  const timeElement = document.getElementById("time");
+  const dateElement = document.getElementById("date");
+
+  const now = new Date();
+
+  let hours = now.getHours();
+  const minutes = now.getMinutes();
+  const seconds = now.getSeconds();
+  const ampm = hours >= 12 ? "PM" : "AM";
+
+  // Convert to 12-hour format
+  hours = hours % 12 || 12;
+
+  // Add leading zeros
+  const formattedTime = [
+    hours.toString().padStart(2, "0"),
+    minutes.toString().padStart(2, "0"),
+    seconds.toString().padStart(2, "0")
+  ].join(":") + ` ${ampm}`;
+
+  // Display time
+  timeElement.textContent = formattedTime;
+
+  // Display date
+  const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+  dateElement.textContent = now.toLocaleDateString(undefined, options);
+}
+
+// Update every second
+setInterval(updateClock, 1000);
+updateClock(); // Initial call
+
+  </script>
+</body>
+</html>
